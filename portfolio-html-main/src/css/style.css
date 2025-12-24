@@ -1,0 +1,247 @@
+/* =========================
+   GOOGLE FONT
+========================= */
+@import url("https://fonts.googleapis.com/css?family=Raleway:100,200,300,400,500,600,700,800,900");
+
+/* =========================
+   VARIABLES
+========================= */
+:root {
+  --primary-color: #ffcd42;
+  --secondary-color: #ffd35c;
+
+  /* Light beige background */
+  --bg-primary: #f7f3ed;
+  --text-color: #222222;
+  --text-color-two: #ffffff;
+
+  --bg-secondary: #000000;
+  --card-background: #ffffff;
+  --bg-secondary-two: #111111;
+
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+
+  --weight-small: 400;
+  --weight-semibold: 600;
+  --weight-bold: 800;
+
+  --width-small: 600px;
+  --width-medium: 1100px;
+  --width-large: 1300px;
+}
+
+/* =========================
+   BASE RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-color);
+  font-family: "Raleway", sans-serif;
+  line-height: 1.5;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-primary);
+  z-index: 100;
+}
+
+.navbar .container {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar .nav-menu {
+  display: flex;
+  align-items: center;
+}
+
+.navbar .nav-link {
+  margin: 0 1rem;
+  font-size: 0.8rem;
+  font-weight: var(--weight-semibold);
+}
+
+.navbar #logo img {
+  width: 40px;
+}
+
+.hamburger {
+  display: none;
+}
+
+.bar {
+  width: 23px;
+  height: 3px;
+  background: var(--bg-secondary);
+  margin: 4px 0;
+  border-radius: 30px;
+}
+
+/* =========================
+   HERO
+========================= */
+#hero {
+  padding-top: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-image {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+}
+
+/* =========================
+   DIVIDER
+========================= */
+.division {
+  width: 100%;
+  height: 2px;
+  background: #ddd;
+  margin: 5rem 0;
+}
+
+/* =========================
+   PROJECT SECTION
+========================= */
+#projects {
+  margin: 2rem auto 5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+/* === PROJECT CARD === */
+.project .card {
+  min-height: 260px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* Overlay */
+.project-info {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+  opacity: 0;
+  transition: 0.4s ease;
+}
+
+.project .card:hover .project-info {
+  opacity: 1;
+}
+
+.project-bio h3 {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.project-bio p {
+  color: #eee;
+  font-size: 0.85rem;
+}
+
+/* =========================
+   PROJECT THUMBNAILS
+========================= */
+
+.project .card:nth-child(1) {
+  background-image: url("../assets/sAB.jpg");
+}
+
+.project .card:nth-child(2) {
+  background-image: url("../assets/quick\ byte.jpg");
+}
+
+.project .card:nth-child(3) {
+  background-image: url("../assets/coco.jpg");
+}
+
+/* =========================
+   FOOTER
+========================= */
+#footer {
+  background: #111;
+  color: #fff;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+#footer a {
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+#footer .social {
+  margin-top: 1rem;
+}
+
+#footer .social img {
+  width: 20px;
+  margin: 0 0.4rem;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 1000px) {
+  .project {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .project {
+    grid-template-columns: 1fr;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
